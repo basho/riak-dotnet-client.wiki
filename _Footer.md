@@ -1,1 +1,1 @@
-![Basho Logo](/wiki/basho-logo-color-horiz.png)
+![Basho Logo](//raw.githubusercontent.com/wiki/basho-labs/riak-dotnet-client/basho-logo-color-horiz.png)
