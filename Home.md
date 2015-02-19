@@ -12,12 +12,13 @@ Links
 What are you interested in?
 
 * [[Current Version and Downloads|Downloads]]
-* [[The story behind the Riak .NET Client|Story]]
-* [[I need help!|Help]]
+* [[Getting Help|Help]]
 
 Thanks
 ------
 
 * [OJ Reeves](http://buffered.io/)
 * [Jeremiah Peschka](http://facility9.com/)
+* [Alex Moore](http://alexmoore.io/)
+* [Luke Bakken](http://bakken.io/)
 
