@@ -1,4 +1,4 @@
-<!-- --- title: HomeTest
+<!--
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
@@ -12,9 +12,12 @@ Links
 What are you interested in?
 
 * [[Current Version and Downloads|Downloads]]
-* [[The story behind CorrugatedIron|Story]]
+* [[The story behind the Riak .NET Client|Story]]
 * [[I need help!|Help]]
 
 Thanks
 ------
+
+[OJ Reeves](http://buffered.io/)
+[Jeremiah Peschka](http://facility9.com/)
 
