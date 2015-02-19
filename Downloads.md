@@ -13,7 +13,7 @@ The Riak .NET Client is still in very active development. The authors are consta
 If you're a user of Visual Studio the easiest option is to install the Nuget package. This can be done via the Nuget Package Management GUI, or from the Package Manager Console:
 
 ```
-PM> Install-Package Corrugatediron
+PM> Install-Package RiakClient
 ```
 
 Sample Applications
