@@ -4,8 +4,8 @@ Welcome!
 --------
 
 Welcome to the home of the **Riak .NET Client**, a .NET library that
-gives developers the ability to talk to [Riak](basho.com/riak),
-[Basho][basho.com]'s highly-available Key-Value store. This C# library
+gives developers the ability to talk to [Riak](http://basho.com/riak),
+[Basho](http://basho.com)'s highly-available Key-Value store. This C# library
 targets v4.0 of the .NET runtime. Given the desire to make Riak
 accessible to .NET developers regardless of their platform this library
 runs on both the Microsoft CLR (v4.0) and Mono (v2.10 and higher) and is
