@@ -2,9 +2,6 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-Getting Connected to Riak
--------------------------
-
 Getting connected to Riak is pretty straightforward. There are three steps to get started and, luckily, you may not need to do all of them.
 
 1. Verify that Riak is listening.
@@ -168,11 +165,7 @@ After which, creating a client is as easy as:
 var client = container.Resolve<IRiakClient>();
 ```
 
-You can find more examples of configuring RiakClient in the [`RiakClient.Samples`][riak_dotnet_client_samples] project hosted on Github.
-
-## Summing It Up ##
-
-Connecting to Riak, especially with RiakClient, should be quick and painless. Riak can be configured in many ways, hidden behind reverse proxies, or exposed to the world. We try to handle all of these scenarios through RiakClient.
+You can find more examples of configuring the Riak .NET Client in the [samples][riak_dotnet_client_samples] project hosted on GitHub.
 
 [riak_dotnet_client]: http://github.com/basho-labs/riak-dotnet-client "Riak .NET Client on GitHub"
 [riak_dotnet_client_samples]: http://github.com/DistributedNonsense/CorrugatedIron.Samples "Riak .NET Client sample applications on GitHub"
