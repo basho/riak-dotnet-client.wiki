@@ -1,1 +1,1 @@
-![Basho Logo](basho-logo-color-horiz.png)
+![Basho Logo](wiki/basho-logo-color-horiz.png)
