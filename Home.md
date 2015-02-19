@@ -1,17 +1,10 @@
-<!-- --- title: Home -->
+<!-- --- title: HomeTest
+    vim: tw=0:sw=4:ts=4:expandtab
+-->
 
-Welcome to the home of the **Riak .NET Client**, a .NET library that
-gives developers the ability to talk to [Riak](http://basho.com/riak),
-[Basho](http://basho.com)'s highly-available Key-Value store. This C# library
-targets v4.0 of the .NET runtime. Given the desire to make Riak
-accessible to .NET developers regardless of their platform this library
-runs on both the Microsoft CLR (v4.0) and Mono (v2.10 and higher) and is
-CLS-compatible.
+Welcome to the home of the **Riak .NET Client**, a .NET library that gives developers the ability to talk to [Riak](http://basho.com/riak), [Basho](http://basho.com)'s highly-available Key-Value store. This C# library targets v4.0 of the .NET runtime. Given the desire to make Riak accessible to .NET developers regardless of their platform this library runs on both the Microsoft CLR (v4.0) and Mono (v2.10 and higher) and is CLS-compatible.
 
-In this site you'll find documentation, samples and links to source and
-binary downloads. Stay a while, have a read, enjoy the site. If you find
-any issues with it, please [fork it][repo] and submit a pull request or
-[file an issue](https://github.com/basho-labs/riak-dotnet-client/issues).
+On this wiki you'll find documentation, samples and links to source and binary downloads. Stay a while and have a read. If you find any issues with it, please [fork it][repo] and submit a pull request or [file an issue](https://github.com/basho-labs/riak-dotnet-client/issues).
 
 Links
 -----
