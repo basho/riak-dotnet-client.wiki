@@ -1,18 +1,14 @@
----
-layout: default
-title: CorrugatedIron Downloads
-heading: Down<strong>loads</strong>
-subheading: Get you some code!
-menuitem: Downloads
----
+<!--
+    vim: tw=0:sw=4:ts=4:expandtab
+-->
 
 Current Version
 ---------------
 
-CorrugatedIron is still in very active development. The authors are constantly updating the library in an effort to keep up to speed with the changes made in Riak as well as keeping our users happy. If you're keen to get your hands on it you have the following options:
+The Riak .NET Client is still in very active development. The authors are constantly updating the library in an effort to keep up to speed with the changes made in Riak as well as keeping our users happy. If you're keen to get your hands on it you have the following options:
 
-* Grab the source directly from our Github repository ([development][] | [stable][released_source]).
-* Install the CorrugatedIron [Nuget package][nuget] directly into your project via Nuget.
+* Grab the source directly from our GitHub repository ([development][] | [stable][released_source]).
+* Install the Riak .NET Client [NuGet package][nuget] directly into your project via Nuget.
 
 If you're a user of Visual Studio the easiest option is to install the Nuget package. This can be done via the Nuget Package Management GUI, or from the Package Manager Console:
 
@@ -34,17 +30,17 @@ The sample applications can be found in our [samples repository][samples]. The s
     * [TinyIoC][]
     * [Unity][]
 
-  [Autofac]: http://code.google.com/p/autofac/ "Autofac IoC"
-  [Ninject]: http://ninject.org/ "Ninject IoC"
-  [Sean Cribbs]: http://twitter.com/seancribbs "Sean Cribbs @ Twitter"
-  [StructureMap]: http://structuremap.net/structuremap/ "StructureMap IoC"
-  [TinyIoC]: https://github.com/grumpydev/TinyIoC "TinyIoC"
-  [Unity]: http://unity.codeplex.com/ "Unity IoC"
-  [YakRiak]: https://github.com/seancribbs/yakriak "YakRiak - a Riak-based Chat application"
-  [development]: https://github.com/DistributedNonsense/CorrugatedIron/tree/develop "Development branch"
-  [documentation]: http://corrugatediron.org/documentation/Basics.Installation.html
-  [nuget]: http://www.nuget.org/List/Packages/CorrugatedIron "Nuget Package"
-  [released_source]: https://github.com/DistributedNonsense/CorrugatedIron/tree/master "Master branch"
-  [samples]: https://github.com/DistributedNonsense/CorrugatedIron.Samples "Samples"
-  [session_state]: http://msdn.microsoft.com/en-us/library/aa478952.aspx "Session State Providers"
+[Autofac]: http://code.google.com/p/autofac/ "Autofac IoC"
+[Ninject]: http://ninject.org/ "Ninject IoC"
+[Sean Cribbs]: http://twitter.com/seancribbs "Sean Cribbs @ Twitter"
+[StructureMap]: http://structuremap.net/structuremap/ "StructureMap IoC"
+[TinyIoC]: https://github.com/grumpydev/TinyIoC "TinyIoC"
+[Unity]: http://unity.codeplex.com/ "Unity IoC"
+[YakRiak]: https://github.com/seancribbs/yakriak "YakRiak - a Riak-based Chat application"
+[development]: https://github.com/basho-labs/riak-dotnet-client/tree/develop "Development branch"
+[documentation]: http://corrugatediron.org/documentation/Basics.Installation.html
+[nuget]: https://www.nuget.org/packages/RiakClient "NuGet Package"
+[released_source]: https://github.com/DistributedNonsense/CorrugatedIron/tree/master "Master branch"
+[samples]: https://github.com/DistributedNonsense/CorrugatedIron.Samples "Samples"
+[session_state]: http://msdn.microsoft.com/en-us/library/aa478952.aspx "Session State Providers"
 
