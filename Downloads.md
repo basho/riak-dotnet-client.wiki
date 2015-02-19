@@ -7,8 +7,9 @@ Current Version
 
 The Riak .NET Client is still in very active development. The authors are constantly updating the library in an effort to keep up to speed with the changes made in Riak as well as keeping our users happy. If you're keen to get your hands on it you have the following options:
 
-* Grab the source directly from our GitHub repository ([development][] | [stable][]).
+* Grab the source directly from our GitHub repository. ([development][] | [stable][])
 * Install the Riak .NET Client [NuGet package][nuget] directly into your project via Nuget.
+* Download a release from GitHub. ([releases][])
 
 If you're a user of Visual Studio the easiest option is to install the Nuget package. This can be done via the Nuget Package Management GUI, or from the Package Manager Console:
 
@@ -43,6 +44,7 @@ The sample applications can be found in our [samples repository][samples]. The s
 [stable]: https://github.com/basho-labs/riak-dotnet-client/tree/master "Master (stable) branch"
 [wiki]: https://github.com/basho-labs/riak-dotnet-client/wiki
 [nuget]: https://www.nuget.org/packages/RiakClient "NuGet Package"
+[releases]: https://github.com/basho-labs/riak-dotnet-client/releases "Releases on GitHub"
 [samples]: https://github.com/DistributedNonsense/CorrugatedIron.Samples "Samples"
 [session_state]: http://msdn.microsoft.com/en-us/library/aa478952.aspx "Session State Providers"
 
