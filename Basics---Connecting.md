@@ -1,11 +1,3 @@
----
-layout: default
-title: Getting Started
-heading: Connecting to Riak with <strong>CorrugatedIron</strong>
-subheading: How to get the library functioning inside your application
-menuitem: Documentation
----
-
 You're a .NET developer. You want to get started with Riak (or you're at least curious about it). We have the same questions. Here's how to get started with Riak and [CorrugatedIron][ci].
 
 ## Getting Connected to Riak ##
