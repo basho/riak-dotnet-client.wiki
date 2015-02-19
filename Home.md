@@ -1,8 +1,5 @@
 <!-- --- title: Home -->
 
-Welcome!
---------
-
 Welcome to the home of the **Riak .NET Client**, a .NET library that
 gives developers the ability to talk to [Riak](http://basho.com/riak),
 [Basho](http://basho.com)'s highly-available Key-Value store. This C# library
@@ -21,25 +18,10 @@ Links
 
 What are you interested in?
 
-* [Current Version and Downloads][downloads]
-* [Documentation][documentation]
-* [The story behind CorrugatedIron][story]
-* [I need help!][help]
+* [[Current Version and Downloads|Downloads]]
+* [[The story behind CorrugatedIron|Story]]
+* [[I need help!|Help]]
 
 Thanks
 ------
 
-YourKit is kindly supporting CorrugatedIron and other open source projects with its full-featured .NET Profiler.  YourKit, LLC is the creator of innovative and intelligent tools for profiling .NET and Java applications. Take a look at YourKit's leading software products: [YourKit .NET Profiler][YourKitNet] and [YourKit Java Profiler][YourKitJava]. Thanks YourKit!
-
-[YourKitNet]: http://www.yourkit.com/.net/profiler/index.jsp "YourKit .NET Profiler"
-[YourKitJava]: http://www.yourkit.com/java/profiler/index.jsp "YourKit Java Profiler"
-[downloads]: /downloads.html "CorrugatedIron Downloads"
-[story]: /story.html "The CorrugatedIron Story"
-[oj]: http://buffered.io/ "OJ's site"
-[jp]: http://facility9.com/ "Jeremiah's site"
-[repo]: https://github.com/DistributedNonsense/CorrugatedIron/ "Current CorrugatedIron Repo"
-[Riak]: http://riak.basho.com/ "Riak"
-[email]: mailto:distributednonsense@buffered.io "Contact the guys"
-[documentation]: /documentation/Basics.Installation.html "CorrugatedIron Documentation"
-[Basho]: http://www.basho.com/ "Basho Technologies"
-[help]: /help.html
