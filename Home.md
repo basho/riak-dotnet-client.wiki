@@ -18,6 +18,6 @@ What are you interested in?
 Thanks
 ------
 
-[OJ Reeves](http://buffered.io/)
-[Jeremiah Peschka](http://facility9.com/)
+* [OJ Reeves](http://buffered.io/)
+* [Jeremiah Peschka](http://facility9.com/)
 
