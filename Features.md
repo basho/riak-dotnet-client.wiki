@@ -2,9 +2,6 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-Current Features
-------------------------------------------------------------------------
-
 The current release of the Riak .NET Client has the following features:
 
 * Riak cluster support:
@@ -56,6 +53,6 @@ Unplanned Features
 Missing Features?
 ------------------------------------------------------------------------
 
-Is there a Riak feature you know if which isn't listed here at all? Please [let us know][riak_dotnet_client_issues] or, better still, [[get involved][Contributing]]!
+Is there a Riak feature you know if which isn't listed here at all? Please [let us know][riak_dotnet_client_issues] or, better still, [[get involved|Contributing]]!
 
 [riak_dotnet_client_issues]: https://github.com/basho-labs/riak-dotnet-client/issues "Riak .NET Client Issues"
