@@ -2,7 +2,7 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-<strong>WARNING:</strong> Map/Reduce is *NOT* intended as a general query mechanism for Riak. It *will* increase load on your cluster and is best suited for *batch* processing of data in *off-peak* hours.
+<strong>WARNING:</strong> Map/Reduce is *NOT* intended as a general query mechanism for Riak. It *will* increase load on your cluster and is best suited for *batch* processing of data during *off peak* hours.
 
 Key/Value stores are designed for key-based lookups; ad hoc queries are typically not well supported. The [Map/Reduce][MR] model is a feature of Riak that makes it possible to perform diverse operations on data, including querying, filtering, and aggregating information.
 
@@ -30,8 +30,7 @@ After creating an instance, you'll want to specify the [inputs][MRInputs] for th
 Here is how you would specify a single bucket input:
 
 ```csharp
-var query = new RiakMapReduceQuery()
-    .Inputs("BucketName");
+var query = new RiakMapReduceQuery().Inputs("BucketName");
 ```
 
 To specify Bucket/Key pairs, do the following:
@@ -70,7 +69,7 @@ The phase methods correspond to the languages that Riak supports for Map/Reduce 
 
 The `MapJs` method creates a **Map** phase using Javascript to describe the mapping. The action parameter for this function call is of type [`RiakFluentActionPhaseJavascript`][RiakFluentActionPhaseJavascript.cs] and can also be configured in a fluent style. This class contains the following methods:
 
-* `Keep(bool)` - tells CorrugatedIron that the results of this phase should be kept or discarded.
+* `Keep(bool)` - tells the client that the results of this phase should be kept or discarded.
 * `Argument<T>(T)` - specifies the argument to pass in to the phase for each bucket/key pair that is processed during the phase.
 * `Name(string)` - specifies the name of a built-in Javascript Map function to use for this phase (such as `"Riak.mapValuesJson"`).
 * `Source(string)` - specifies the full source, in Javascript, of the function to execute for this phase.
@@ -102,7 +101,7 @@ var query3 = new RiakMapReduceQuery()
 
 The action parameter for this function call is of type [`RiakFluentActionPhaseErlang`][RiakFluentActionPhaseErlang.cs] and can be configured in a fluent style. This class contains the following methods:
 
-* `Keep(bool)` - tells CorrugatedIron that the results of this phase should be kept or discarded.
+* `Keep(bool)` - tells the client that the results of this phase should be kept or discarded.
 * `Argument<T>(T)` - specifies the argument to pass in to the phase for each bucket/key pair that is processed during the phase.
 * `ModFun(string, string)` - Erlang functions are located inside a module. This function indicate which function to execute and the module that it can be found in.
 
@@ -131,7 +130,7 @@ var query = new RiakMapReduceQuery()
 
 `Link()` gives callers the ability to access linked items via Riak's [link][RiakLinks] capability. `Link()` expects an action which takes a [`RiakFluentLinkPhase`][RiakFluentLinkPhase.cs]. Without digging too deep, links point to a record in another bucket and can be identified by a separate tag. This class has the following methods:
 
-* `Keep(bool)` - tells CorrugatedIron that the results of this phase should be kept or discarded.
+* `Keep(bool)` - tells the client that the results of this phase should be kept or discarded.
 * `Bucket(string)` - the bucket to examine for links.
 * `Tag(string)` - if supplied, all links returned will have this tag.
 * `AllLinks()` - indicates that the user is interested in _all_ of the links that the object has.
@@ -244,17 +243,17 @@ if (result.IsSuccess)
 ```
 
 [GetInTouch]: https://github.com/basho-labs/riak-dotnet-client/issues "Riak .NET Client issues"
-[MRInputs]: http://wiki.basho.com/MapReduce.html#Inputs "Riak Map/Reduce Inputs"
-[MRPhases]: http://wiki.basho.com/MapReduce.html#Phase-functions "Riak Map/Reduce Phase Functions"
+[MRInputs]: http://docs.basho.com/riak/latest/dev/advanced/mapreduce "Advanced Riak Map/Reduce"
+[MRPhases]: http://docs.basho.com/riak/latest/dev/advanced/mapreduce "Advanced Riak Map/Reduce"
 [mapreduce_documentation]: http://docs.basho.com/riak/latest/dev/using/mapreduce/ "Riak Map/Reduce Documentation"
 [MR]: http://en.wikipedia.org/wiki/MapReduce "Map/Reduce definition"
-[RiakBucketKeyArgInput.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Inputs/RiakBucketKeyArgInput.cs "RiakBucketKeyArgInput class"
-[RiakBucketKeyInput.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Inputs/RiakBucketKeyInput.cs "RiakBucketKeyInput class"
-[RiakFluentActionPhaseErlang.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
-[RiakFluentActionPhaseJavascript.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
-[RiakFluentLinkPhase.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentLinkPhase.cs "RiakFluentLinkPhase class"
+[RiakBucketKeyArgInput.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Inputs/RiakBucketKeyArgInput.cs "RiakBucketKeyArgInput class"
+[RiakBucketKeyInput.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Inputs/RiakBucketKeyInput.cs "RiakBucketKeyInput class"
+[RiakFluentActionPhaseErlang.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
+[RiakFluentActionPhaseJavascript.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
+[RiakFluentLinkPhase.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentLinkPhase.cs "RiakFluentLinkPhase class"
 [RiakKeyFilters]: http://wiki.basho.com/Key-Filters.html "Key Filter in Riak"
-[RiakLink]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/RiakLink.cs "RiakLink class"
+[RiakLink]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/RiakLink.cs "RiakLink class"
 [RiakLinks]: http://wiki.basho.com/Links.html "Links in Riak"
-[RiakMapReduceQuery.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
+[RiakMapReduceQuery.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
 [fluent]: http://en.wikipedia.org/wiki/Fluent_interface "Fluent Interface"
