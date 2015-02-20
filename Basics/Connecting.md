@@ -61,7 +61,7 @@ It's important to note that the configuration shown above does not include all p
 | `defaultRetryWaitTime`  | `200` msec    |
 | `defaultRetryCount`     | `3`           |
 | `pbcPort`               | `8087`        |
-| `restScheme             | `http`        |
+| `restScheme`            | `http`        |
 | `restPort`              | `8098`        |
 | `poolSize`              | `30`          |
 | `networkReadTimeout`    | `4000` msec   |

@@ -21,4 +21,5 @@ Thanks
 * [Jeremiah Peschka](http://facility9.com/)
 * [Alex Moore](http://alexmoore.io/)
 * [Luke Bakken](http://bakken.io/)
+* [Basho Technologies](http://basho.com/)
 
