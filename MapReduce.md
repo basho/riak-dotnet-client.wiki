@@ -2,7 +2,9 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
+########################################################################
 <strong>WARNING:</strong> Map/Reduce is *NOT* intended as a general query mechanism for Riak. It *will* increase load on your cluster and is best suited for *batch* processing of data during *off peak* hours.
+########################################################################
 
 Key/Value stores are designed for key-based lookups; ad hoc queries are typically not well supported. The [Map/Reduce][MR] model is a feature of Riak that makes it possible to perform diverse operations on data, including querying, filtering, and aggregating information.
 
@@ -182,7 +184,7 @@ The order that the phase functions are executed on the `RiakMapReduceQuery` clas
 Execution
 ------------------------------------------------------------------------
 
-Pass the query instance into one of the [RiakClient][] Map/Reduce interface functions. The options are:
+Pass the query instance into one of the `RiakClient` Map/Reduce interface functions. The options are:
 
 * `RiakClient.MapReduce()` - This is the blocking, non-streaming version of the interface. If you know that your query isn't going to take long, and that you're interested in dealing with the results on the current thread then this is the function for you. Bear in mind that all of the results are fetched before the function returns.
 * `RiakClient.StreamMapReduce()` - Use this when you know that you're going to be dealing with a large result set (probably the most common use case). The result set will be pulled out of Riak as you're processing the results, which means the memory required to parse the result set is substantially smaller than a straight `MapReduce()` call.
@@ -224,7 +226,7 @@ var result = client.MapReduce(query);
 
 if (result.IsSuccess)
 {
-    foreach(var phase in result.Value.PhaseResults)
+    foreach (var phase in result.Value.PhaseResults)
     {
         // this contains the phase index
         var phaseNume = phase.Phase;
@@ -246,8 +248,8 @@ if (result.IsSuccess)
 [RiakFluentActionPhaseErlang.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
 [RiakFluentActionPhaseJavascript.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
 [RiakFluentLinkPhase.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentLinkPhase.cs "RiakFluentLinkPhase class"
-[RiakKeyFilters]: http://wiki.basho.com/Key-Filters.html "Key Filter in Riak"
+[RiakKeyFilters]: http://docs.basho.com/riak/latest/dev/using/keyfilters "Key Filters in Riak"
 [RiakLink]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/RiakLink.cs "RiakLink class"
-[RiakLinks]: http://wiki.basho.com/Links.html "Links in Riak"
+[RiakLinks]: http://docs.basho.com/riak/latest/theory/concepts/Links "Links in Riak"
 [RiakMapReduceQuery.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
 [fluent]: http://en.wikipedia.org/wiki/Fluent_interface "Fluent Interface"
