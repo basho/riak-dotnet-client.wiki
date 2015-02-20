@@ -77,6 +77,8 @@ The `rVal` parameter is optional. Because Riak stores multiple copies of your da
 
 A successful read request occurs when `rVal` number of nodes respond with *the same* copy of the data. If you want to make absolute sure that you are reading the correct version of data, make sure that `rVal` is set to *n* (the number of nodes with your data). Of course, if you'd rather get your data as fast as possible, you can set `rVal` to 1 and hope that you get the correct copy of the data.
 
+See [[Querying Options]] for more information.
+
 Writing Data
 ------------------------------------------------------------------------
 
@@ -101,6 +103,8 @@ If you've ever worked with a relational database you've probably written code to
 Way back at the beginning, I mentioned *n*, *r*, and *w* values. Changes to *w* only make sense during writes. The `Put` method accepts an optional parameter: `RiakPutOptions`. `RiakPutOptions` lets you change three things about how a write behaves: *w*, *dw*, and the return body.
 
 *W* is the number of nodes that have to acknowledge a write before it is considered successful. *DW* is short for durable write. A durable write is different from a normal write. Normally when any application issues a write, the operating system acknowledges the write. The data may or may not be living in a filesystem cache (in memory) when the write is acknowledged. That information might eventually be flushed to disk, but we can trust that it will make it there eventually, so long as nothing catastrophic happens. A *durable* write tells the OS that we want to make damn sure that our data is on disk and that we'll wait around until we get an acknowledgement from some spinning rust, thankyouverymuch.
+
+See [[Querying Options]] for more information.
 
 The last possible option is `ReturnBody`. When `ReturnBody` is true, you're tell Riak that you want to receive the most recent copy of the object back along with the write acknowledgement. This could be a good idea in development environments (or when troubleshooting strange behavior in production), but on the whole returning a copy of the data you just saved is overly chatty and an excellent way to add congestion to your network.
 
