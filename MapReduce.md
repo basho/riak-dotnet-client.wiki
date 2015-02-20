@@ -25,7 +25,6 @@ After creating an instance, you'll want to specify the [inputs][MRInputs] for th
 
 * *Bucket Name* - A single string value that indicates the job should operate on all the keys within that bucket.
 * *Bucket/Key Pairs* - A list of [RiakBucketKeyInput][RiakBucketKeyInput.cs] instances which represent the Bucket/Key pairs which the job should operate on.
-* *Bucket/Key/Arg Triple* - A list of [RiakBucketKeyArgInput][RiakBucketKeyArgInput.cs] instances which represent the Bucket/Key pairs, along with a per-item argument, which the job should operate on.
 
 Here is how you would specify a single bucket input:
 
@@ -89,10 +88,6 @@ var query1 = new RiakMapReduceQuery()
 var query2 = new RiakMapReduceQuery()
     .Inputs("SomeBucket")
     .MapJs(m => m.BucketKey("mapred_scripts", "do_magic").Argument("foo"));
-
-var query3 = new RiakMapReduceQuery()
-    .Inputs(new []{new RiakBucketKeyArgInput("bucket1", "key1", 42)})
-    .MapJs(m => m.Source("function(v,d,a){return [d == v ? 1 : 0];}"));
 ```
 
 #### MapErlang() ####
@@ -247,7 +242,6 @@ if (result.IsSuccess)
 [MRPhases]: http://docs.basho.com/riak/latest/dev/advanced/mapreduce "Advanced Riak Map/Reduce"
 [mapreduce_documentation]: http://docs.basho.com/riak/latest/dev/using/mapreduce/ "Riak Map/Reduce Documentation"
 [MR]: http://en.wikipedia.org/wiki/MapReduce "Map/Reduce definition"
-[RiakBucketKeyArgInput.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Inputs/RiakBucketKeyArgInput.cs "RiakBucketKeyArgInput class"
 [RiakBucketKeyInput.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Inputs/RiakBucketKeyInput.cs "RiakBucketKeyInput class"
 [RiakFluentActionPhaseErlang.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
 [RiakFluentActionPhaseJavascript.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
