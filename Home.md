@@ -13,6 +13,7 @@ What are you interested in?
 
 * [[Installation and Getting Started|Installation]]
 * [[Current Version and Downloads|Downloads]]
+* [[Contributing to the Riak .NET Client|Contributing]]
 * [[Getting Help|Help]]
 
 Thanks
