@@ -52,8 +52,8 @@ Next Step
 
 [json_net]: https://json.codeplex.com "Json.NET"
 [nuget]: http://nuget.org/ "NuGet"
-[download_release]: https://github.com/basho-labs/riak-dotnet-client/releases "Riak .NET Client releases on GitHub"
-[nuget_pkg]: https://www.nuget.org/packages/RiakClient "Riak .NET Client package on NuGet"
+[download_release]: https://github.com/basho-labs/riak-dotnet-client/releases/ "Riak .NET Client releases on GitHub"
+[nuget_pkg]: https://www.nuget.org/packages/RiakClient/ "Riak .NET Client package on NuGet"
 [git]: http://git-scm.org/ "Git"
 [protobuf_net]: http://code.google.com/p/protobuf-net/ "protobuf-net"
 

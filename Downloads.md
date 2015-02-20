@@ -40,11 +40,11 @@ The sample applications can be found in our [samples repository][samples]. The s
 [TinyIoC]: https://github.com/grumpydev/TinyIoC "TinyIoC"
 [Unity]: http://unity.codeplex.com/ "Unity IoC"
 [YakRiak]: https://github.com/seancribbs/yakriak "YakRiak - a Riak-based Chat application"
-[development]: https://github.com/basho-labs/riak-dotnet-client/tree/develop "Development branch"
-[stable]: https://github.com/basho-labs/riak-dotnet-client/tree/master "Master (stable) branch"
-[wiki]: https://github.com/basho-labs/riak-dotnet-client/wiki
-[nuget]: https://www.nuget.org/packages/RiakClient "NuGet Package"
-[releases]: https://github.com/basho-labs/riak-dotnet-client/releases "Releases on GitHub"
-[samples]: https://github.com/DistributedNonsense/CorrugatedIron.Samples "Samples"
+[development]: https://github.com/basho-labs/riak-dotnet-client/tree/develop/ "Development branch"
+[stable]: https://github.com/basho-labs/riak-dotnet-client/tree/master/ "Master (stable) branch"
+[wiki]: https://github.com/basho-labs/riak-dotnet-client/wiki/
+[nuget]: https://www.nuget.org/packages/RiakClient/ "NuGet Package"
+[releases]: https://github.com/basho-labs/riak-dotnet-client/releases/ "Releases on GitHub"
+[samples]: https://github.com/DistributedNonsense/CorrugatedIron.Samples/ "Samples"
 [session_state]: http://msdn.microsoft.com/en-us/library/aa478952.aspx "Session State Providers"
 

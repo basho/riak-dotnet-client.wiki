@@ -55,4 +55,4 @@ Missing Features?
 
 Is there a Riak feature you know if which isn't listed here at all? Please [let us know][riak_dotnet_client_issues] or, better still, [[get involved|Contributing]]!
 
-[riak_dotnet_client_issues]: https://github.com/basho-labs/riak-dotnet-client/issues "Riak .NET Client Issues"
+[riak_dotnet_client_issues]: https://github.com/basho-labs/riak-dotnet-client/issues/ "Riak .NET Client Issues"
