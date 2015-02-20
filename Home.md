@@ -11,6 +11,7 @@ Links
 
 What are you interested in?
 
+* [[Installation and Getting Started|Installation]]
 * [[Current Version and Downloads|Downloads]]
 * [[Getting Help|Help]]
 

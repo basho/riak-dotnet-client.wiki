@@ -167,6 +167,11 @@ var client = container.Resolve<IRiakClient>();
 
 You can find more examples of configuring the Riak .NET Client in the [samples][riak_dotnet_client_samples] project hosted on GitHub.
 
+Next Step
+---------
+
+[[Querying Riak|Querying]]
+
 [riak_dotnet_client]: http://github.com/basho-labs/riak-dotnet-client "Riak .NET Client on GitHub"
 [riak_dotnet_client_samples]: http://github.com/DistributedNonsense/CorrugatedIron.Samples "Riak .NET Client sample applications on GitHub"
 [wiki_install]: http://docs.basho.com/riak/latest/tutorials/installation/ "Riak installation and setup"

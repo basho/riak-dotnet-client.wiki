@@ -43,7 +43,12 @@ If you're doing this, you're a developer who probably doesn't need much hand-hol
 git clone git://github.com/basho-labs/riak-dotnet-client.git
 ```
 
-This will pull down the source and update your working folder to the latest development code. Fire up your IDE (either Visual Studio or MonoDevelop), build, and you're ready to rock.
+This will pull down the source and update your working folder to the latest development code.
+
+Next Step
+---------
+
+[[Connecting to Riak|Connecting]]
 
 [json_net]: https://json.codeplex.com "Json.NET"
 [nuget]: http://nuget.org/ "NuGet"
