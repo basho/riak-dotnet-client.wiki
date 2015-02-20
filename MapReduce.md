@@ -1,28 +1,27 @@
----
-layout: default
-title: Map/Reduce Queries
-heading: Map/Reduce <strong>Queries</strong>
-subheading: An introduction to Map/Reduce queries
-menuitem: Documentation
----
+<!--
+    vim: tw=0:sw=4:ts=4:expandtab
+-->
+
+<strong>WARNING:</strong> Map/Reduce is *NOT* intended as a general query mechanism for Riak. It *will* increase load on your cluster and is best suited for *batch* processing of data in *off-peak* hours.
 
 Key/Value stores are designed for key-based lookups; ad hoc queries are typically not well supported. The [Map/Reduce][MR] model is a feature of Riak that makes it possible to perform diverse operations on data, including querying, filtering, and aggregating information.
 
-Full documentation of the Map/Reduce features available in Riak can be found on the [Riak Map/Reduce wiki page][MRWiki]. This article covers how to use these features in CorrugatedIron, but doesn't cover the features themselves.
+Full documentation of the Map/Reduce features available in Riak can be found at the [Riak Map/Reduce documentation][mapreduce_documentation]. This article covers how to use these features in the Riak .NET Client, but doesn't cover the features themselves.
 
-## Preparing the job ##
+Preparation
+------------------------------------------------------------------------
 
-CorrugatedIron provides a simple class which is the first point of call for writing Map/Reduce queries. That class is named [`RiakMapReduceQuery`][RiakMapReduceQuery.cs] and has a [fluent][]-style interface which makes it easy to create rich ad hoc queires.
+A class is provided which that is the first point of call for writing Map/Reduce queries. That class is named [`RiakMapReduceQuery`][RiakMapReduceQuery.cs] and has a [fluent][]-style interface to facilitate creating ad hoc queires.
 
-You can begin by simply creating a new `RiakMapReduceQuery` object:
+You can begin by creating a new `RiakMapReduceQuery` object:
 
-{% highlight csharp %}
+```csharp
 var query = new RiakMapReduceQuery();
-{% endhighlight %}
+```
 
 After creating an instance, you'll want to specify the [inputs][MRInputs] for the Map/Reduce job. Inputs can be specified in three different ways - as a Bucket, as a list of Bucket/Key pairs, as a Bucket/Key/Argument triple.
 
-### Job Inputs ###
+### Inputs ###
 
 * *Bucket Name* - A single string value that indicates the job should operate on all the keys within that bucket.
 * *Bucket/Key Pairs* - A list of [RiakBucketKeyInput][RiakBucketKeyInput.cs] instances which represent the Bucket/Key pairs which the job should operate on.
@@ -30,14 +29,14 @@ After creating an instance, you'll want to specify the [inputs][MRInputs] for th
 
 Here is how you would specify a single bucket input:
 
-{% highlight csharp %}
+```csharp
 var query = new RiakMapReduceQuery()
     .Inputs("BucketName");
-{% endhighlight %}
+```
 
 To specify Bucket/Key pairs, do the following:
 
-{% highlight csharp %}
+```csharp
 var inputs = new RiakBucketKeyInput()
     .Add("bucket1", "key1")
     .Add("bucket2", "key2")
@@ -45,11 +44,11 @@ var inputs = new RiakBucketKeyInput()
 
 var query = new RiakMapReduceQuery()
     .Inputs(inputs);
-{% endhighlight %}
+```
 
 To specify Bucket/Key/Arg triples, do the following:
 
-{% highlight csharp %}
+```csharp
 var inputs = new RiakBucketKeyInput()
     .Add("bucket1", "key1", 3.1415)
     .Add("bucket2", "key2", "slartibartfast")
@@ -57,7 +56,7 @@ var inputs = new RiakBucketKeyInput()
 
 var query = new RiakMapReduceQuery()
     .Inputs(inputs);
-{% endhighlight %}
+```
 
 Now that the inputs have been specified, the next step is to write a series of Map and Reduce phases.
 
@@ -83,7 +82,7 @@ Both the `Keep()` and `Argument()` can be set at any time along with any of the 
 
 Here are a few examples:
 
-{% highlight csharp %}
+```csharp
 var query1 = new RiakMapReduceQuery()
     .Inputs("BucketName")
     .MapJs(m => m.Name("Riak.mapValuesJson").Keep(true));
@@ -95,7 +94,7 @@ var query2 = new RiakMapReduceQuery()
 var query3 = new RiakMapReduceQuery()
     .Inputs(new []{new RiakBucketKeyArgInput("bucket1", "key1", 42)})
     .MapJs(m => m.Source("function(v,d,a){return [d == v ? 1 : 0];}"));
-{% endhighlight %}
+```
 
 #### MapErlang() ####
 
@@ -109,11 +108,11 @@ The action parameter for this function call is of type [`RiakFluentActionPhaseEr
 
 Here's an example:
 
-{% highlight csharp %}
+```csharp
 var query = new RiakMapReduceQuery()
     .Inputs("BucketName")
     .MapErlang(m => m.ModFun("my_module", "the_function").Keep(true));
-{% endhighlight %}
+```
 
 #### ReduceJs() and ReduceErlang() ####
 
@@ -121,12 +120,12 @@ Both `ReduceJs()` and `ReduceErlang()` have interfaces that match their **Map** 
 
 Here's an example:
 
-{% highlight csharp %}
+```csharp
 var query = new RiakMapReduceQuery()
     .Inputs("BucketName")
     .MapJs(m => m.Source(@"function(o){return[1];}"))
     .ReduceJs(m => m.Name(@"Riak.reduceSum").Keep(true));
-{% endhighlight %}
+```
 
 #### Link() ####
 
@@ -140,7 +139,7 @@ var query = new RiakMapReduceQuery()
 
 Here are a few examples;
 
-{% highlight csharp %}
+```csharp
 // get all friends in the "people" bucket (avoids pets and programmers)
 var query1 = new RiakMapReduceQuery()
     .Inputs("people")
@@ -158,7 +157,7 @@ var query3 = new RiakMapReduceQuery()
     .Inputs(new []{new RiakBucketKeyInput("people", "oj")})
     .Link(l => l.Tag("dislike").Bucket("languages"))
     .ReduceErlang(r => r.ModFun("riak_kv_mapreduce", "reduce_set_union").Keep(true));
-{% endhighlight %}
+```
 
 The result set of the last query <del>would</del>may include PHP.
 
@@ -170,13 +169,13 @@ Riak provides the ability to rapidly filter keys by using a set of search predic
 
 Here's an example:
 
-{% highlight csharp %}
+```csharp
 var query = new RiakMapReduceQuery()
     .Inputs("people")
     .Filter(new Matches("jeremiah"))
     .Link(l => l.Tag("friends").Bucket("people"))
     .ReduceErlang(r => r.ModFun("riak_kv_mapreduce", "reduce_set_union").Keep(true));
-{% endhighlight %}
+```
 
 For more in-depth information about Key Filters and the types that are available through this interface, take a look at our [Key Filter documentation][KeyFilterDocs] page.
 
@@ -186,9 +185,10 @@ For more in-depth information about Key Filters and the types that are available
 
 The order that the phase functions are executed on the `RiakMapReduceQuery` class indicate the order in which those phases will be executed inside Riak. Make sure you get them right!
 
-## Executing the job ##
+Execution
+------------------------------------------------------------------------
 
-Thankfully the task of executing the job is incredibly simple compared to setting one up! All you need to do is pass the query instance into one of the [RiakClient][] Map/Reduce interface functions. The options are:
+Pass the query instance into one of the [RiakClient][] Map/Reduce interface functions. The options are:
 
 * `RiakClient.MapReduce()` - This is the blocking, non-streaming version of the interface. If you know that your query isn't going to take long, and that you're interested in dealing with the results on the current thread then this is the function for you. Bear in mind that all of the results are fetched before the function returns.
 * `RiakClient.StreamMapReduce()` - Use this when you know that you're going to be dealing with a large result set (probably the most common use case). The result set will be pulled out of Riak as you're processing the results, which means the memory required to parse the result set is substantially smaller than a straight `MapReduce()` call.
@@ -197,7 +197,7 @@ Thankfully the task of executing the job is incredibly simple compared to settin
 
 Here are some examples:
 
-{% highlight csharp %}
+```csharp
 var client = cluster.GetClient();
 .
 .
@@ -214,20 +214,21 @@ client.Async.MapReduce(query, resultHandler);
 
 // async, streaming
 client.Async.StreamMapReduce(query, streamedResultHandler);
-{% endhighlight %}
+```
 
-## Handling the Results ##
+Handling the Results
+------------------------------------------------------------------------
 
 Regardless of the approach that you take when executing the query, you'll get an object back which contains the results of the phases that were executed by the Map/Reduce job. If you chose to use a non-streaming API call, the result you get back will include the phase results **in the order that they were specified**.
 
 **Order cannot be guaranteed with streaming API calls.** It is up to the caller to guarantee that they are working with the correct result phase when parsing Map/Reduce results.
 
-Parsing the results is simple as enumerating them and extracting values:
+Parse the results by enumerating them and extracting values:
 
-{% highlight csharp %}
+```csharp
 var result = client.MapReduce(query);
 
-if(result.IsSuccess)
+if (result.IsSuccess)
 {
     foreach(var phase in result.Value.PhaseResults)
     {
@@ -240,28 +241,20 @@ if(result.IsSuccess)
         var stringResult = phase.Value.FromRiakString();
     }
 }
-{% endhighlight %}
+```
 
-## The End ##
-
-Congrats! You're now a Map/Reduce guru!
-
-### Future Plans ###
-Long term we'll looking to build a LINQ provider for this interface, but this is a low priority feature. If this is a deal-breaker for you, [get in touch][GetInTouch]!
-
-  [GetInTouch]: https://github.com/DistributedNonsense/CorrugatedIron/issues "CorrugatedIron issues"
-  [KeyFilterDocs]: /documentation/MapReduce.KeyFilters.html
-  [MRInputs]: http://wiki.basho.com/MapReduce.html#Inputs "Riak Map/Reduce Inputs"
-  [MRPhases]: http://wiki.basho.com/MapReduce.html#Phase-functions "Riak Map/Reduce Phase Functions"
-  [MRWiki]: http://wiki.basho.com/MapReduce.html "Riak Map/Reduce"
-  [MR]: http://en.wikipedia.org/wiki/MapReduce "Map/Reduce definition"
-  [RiakBucketKeyArgInput.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Inputs/RiakBucketKeyArgInput.cs "RiakBucketKeyArgInput class"
-  [RiakBucketKeyInput.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Inputs/RiakBucketKeyInput.cs "RiakBucketKeyInput class"
-  [RiakFluentActionPhaseErlang.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
-  [RiakFluentActionPhaseJavascript.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
-  [RiakFluentLinkPhase.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentLinkPhase.cs "RiakFluentLinkPhase class"
-  [RiakKeyFilters]: http://wiki.basho.com/Key-Filters.html "Key Filter in Riak"
-  [RiakLink]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/RiakLink.cs "RiakLink class"
-  [RiakLinks]: http://wiki.basho.com/Links.html "Links in Riak"
-  [RiakMapReduceQuery.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
-  [fluent]: http://en.wikipedia.org/wiki/Fluent_interface "Fluent Interface"
+[GetInTouch]: https://github.com/basho-labs/riak-dotnet-client/issues "Riak .NET Client issues"
+[MRInputs]: http://wiki.basho.com/MapReduce.html#Inputs "Riak Map/Reduce Inputs"
+[MRPhases]: http://wiki.basho.com/MapReduce.html#Phase-functions "Riak Map/Reduce Phase Functions"
+[mapreduce_documentation]: http://docs.basho.com/riak/latest/dev/using/mapreduce/ "Riak Map/Reduce Documentation"
+[MR]: http://en.wikipedia.org/wiki/MapReduce "Map/Reduce definition"
+[RiakBucketKeyArgInput.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Inputs/RiakBucketKeyArgInput.cs "RiakBucketKeyArgInput class"
+[RiakBucketKeyInput.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Inputs/RiakBucketKeyInput.cs "RiakBucketKeyInput class"
+[RiakFluentActionPhaseErlang.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
+[RiakFluentActionPhaseJavascript.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
+[RiakFluentLinkPhase.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/Fluent/RiakFluentLinkPhase.cs "RiakFluentLinkPhase class"
+[RiakKeyFilters]: http://wiki.basho.com/Key-Filters.html "Key Filter in Riak"
+[RiakLink]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/RiakLink.cs "RiakLink class"
+[RiakLinks]: http://wiki.basho.com/Links.html "Links in Riak"
+[RiakMapReduceQuery.cs]: https://github.com/DistributedNonsense/CorrugatedIron/blob/master/CorrugatedIron/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
+[fluent]: http://en.wikipedia.org/wiki/Fluent_interface "Fluent Interface"

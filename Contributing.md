@@ -7,7 +7,7 @@
 * **Issues and Feature requests** - Head over to the [issues][] page and let us know the details.
 * **Documentation** - Submit an [issue][issues] letting us know your proposed wiki changes.
 
-If all else fails, drop an email to the [Raik mailing list][riak_list] and someone should respond.
+If all else fails, drop an email to the [Riak mailing list][riak_list] and someone should respond.
 
 [coderepo]: https://github.com/basho-labs/riak-dotnet-client "Source repo"
 [codesamplesrepo]: https://github.com/DistributedNonsense/CorrugatedIron.Samples "Samples repo"
