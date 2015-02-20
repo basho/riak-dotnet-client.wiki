@@ -21,7 +21,7 @@ A Riak cluster has some arbitrary number of physical nodes. In order to protect 
 
 ## Getting Data ##
 
-The Riak .NET Client API has a simple `Get(string bucket, string key, unit rVal)` method that makes reading from Riak easy. Since a key is uniquely identified by a bucket/key combination, the only thing that you need to do to find a single key is look it up using that bucket/key combination.
+The Riak .NET Client API has a `Get(...)` method for reading data from Riak. Since a key is uniquely identified by a (optional bucket type)/bucket/key combination, the only thing that you need to do to find a single key is look it up using that bucket/key combination.
 
 ```csharp
 var result = Client.Get("contributors", "jeremiah@brentozar.com");
@@ -65,21 +65,20 @@ Wherever possible, the Riak .NET Client will fail by delivering an error message
 * ClusterOffline
 * NoConnections
 
-**NB:** A `RiakResult.ResultCode` of `NotFound` does not indicate that the bucket/key combination was not found in Riak. It means that a bucket/key combination was not found based on the nodes queried and the *n*, *r*, and *w* values being used. Assuming *n* = 5, *r* = 2, and *w* = 2, it's easy to imagine a situation where a write can be followed by a read and the client sees a `NotFound` result.
+**NB:** A `RiakResult.ResultCode` of `NotFound` does not indicate that the bucket/key combination was not found in Riak. It means that a bucket/key combination was not found based on the nodes queried and the *n*, *r*, and *w* values being used. Assuming *n* = 5, *r* = 2, and *w* = 2, you can imagine a situation where a write can be followed by a read and the client sees a `NotFound` result.
 
 ### `RiakResult.Value` ###
 
 As long as the communication with Riak is a success and there is a record in Riak, `RiakResult.Value` will contain an instance of `RiakObject`. `RiakObject` is a wrapper around the data stored in Riak. In additional to containing the data stored in Riak, `RiakObject` also contains metadata kept by Riak.
 
-### What about rVal? ###
+### What about `rVal`? ###
 
 The `rVal` parameter is optional. Because Riak stores multiple copies of your data, you can tell Riak how many nodes must successfully respond to a read request before the data is returned to the client. The default is `floor(n/2) + 1` where *n* is the number of nodes in the Riak cluster that should contain data (this defaults to 3). With an unmodified Riak configuration, the default `rVal` is 2.
 
 A successful read request occurs when `rVal` number of nodes respond with *the same* copy of the data. If you want to make absolute sure that you are reading the correct version of data, make sure that `rVal` is set to *n* (the number of nodes with your data). Of course, if you'd rather get your data as fast as possible, you can set `rVal` to 1 and hope that you get the correct copy of the data.
 
-## Writing Data ##
-
-Writing data is just as easy as reading it:
+Writing Data
+------------------------------------------------------------------------
 
 ```csharp
 public void WritingData() {
@@ -95,7 +94,7 @@ public void WritingData() {
 }
 ```
 
-Actually, writing data is probably easier than reading it. When you read data, you have to figure out if there is actually there when the read is done. When you write data to Riak, that worry is gone (for the most part). If you've ever worked with a relational database you've probably written code to detect if an object is new or not and save it in one of several different ways. Saving data to Riak is a matter of pushing data at Riak. If there's already a key in a bucket, the key is overwritten. If bucket/key combo doesn't exist, a new record is inserted. Riak takes care of that mess for you.
+If you've ever worked with a relational database you've probably written code to detect if an object is new or not and save it in one of several different ways. Saving data to Riak is a matter of pushing data at Riak. If there's already a key in a bucket, the key is overwritten. If bucket type/bucket/key combo doesn't exist, a new record is inserted. Riak takes care of that mess for you.
 
 ### What About W? ###
 
@@ -109,11 +108,11 @@ The last possible option is `ReturnBody`. When `ReturnBody` is true, you're tell
 
 Although `ContentType` can be set to any arbitrary value, it's considered polite to set the `ContentType` to something that other applications will understand. Typical values come from the [IANA MIME Media Types][mime_list] list.
 
-the Riak .NET Client will automatically handle converting objects to the appropriate `ContentType` if you supply a content type for JSON, Protocol Buffers, XML, or plain text. We make use of several libraries to make this possible, but that doesn't mean you're limited to our choices. You can easily specify a custom serialization method - so long as it converts your custom object to a byte array.
+The Riak .NET Client will automatically handle converting objects to the appropriate `ContentType` if you supply a content type for JSON, Protocol Buffers, XML, or plain text. We make use of several libraries to make this possible, but that doesn't mean you're limited to our choices. You can easily specify a custom serialization method - so long as it converts your custom object to a byte array.
 
 Assuming a custom conversion delegate:
 
-{% highlight csharp %}
+```csharp
 private SerializeObjectToByteArray<Person> BackwardsPersonToByteArrayConversionDelegate = new SerializeObjectToByteArray<Person>
     (person => 
     {
@@ -130,13 +129,11 @@ private SerializeObjectToByteArray<Person> BackwardsPersonToByteArrayConversionD
         Serializer.Serialize(ms, newPerson);
         return ms.ToArray();
     });
+```
 
+The Riak .NET Client can use this custom conversion delegate as follows:
 
-{% endhighlight %}
-
-the Riak .NET Client can use this custom conversion delegate as follows:
-
-{% highlight csharp %}
+```csharp
 var p = new Person() {
     EmailAddress = "example@example.com",
     FirstName = "John",
@@ -148,11 +145,11 @@ o.SetObject(p,
             "application/backwards_people", 
             BackwardsPersonToByteArrayConversionDelegate);
 Client.Put(o);
-{% endhighlight %}
+```
 
 When it's time to read that reversed Person object back from Riak, you can do the same thing. First set up a custom `DeserializeObject<T>`:
 
-{% highlight csharp %}
+```csharp
 private DeserializeObject<Person> PersonFromBackwardsByteArrayConversionDelegate = new DeserializeObject<Person>
     ((person, contentType) =>
     {
@@ -166,19 +163,18 @@ private DeserializeObject<Person> PersonFromBackwardsByteArrayConversionDelegate
 
         return p;
     });
-{% endhighlight %}
+```
 
 We can use `PersonFromBackwardsByteArrayConversionDelegate` to read data back from Riak:
 
-{% highlight csharp %}
+```csharp
 var result = Client.Get("backwards_people", "example@example.com");
 var value = result.Value;
-var p = value.GetObject<Person>(PersonFromBackwardsByteArrayConversionDelegate);
+return value.GetObject<Person>(PersonFromBackwardsByteArrayConversionDelegate);
+```
 
-return p;
-{% endhighlight %}
-
-### Deleting Data ###
+Deleting Data
+------------------------------------------------------------------------
 
 A delete is a lot like reading data - the object to be deleted is identified by a bucket/key combination. 
 
