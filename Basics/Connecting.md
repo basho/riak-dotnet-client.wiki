@@ -4,13 +4,14 @@
 
 Getting connected to Riak is pretty straightforward. There are three steps to get started and, luckily, you may not need to do all of them.
 
-1. Verify that Riak is listening.
-2. Create your configuration file.
-3. Connect!
+1. Verify Riak installation and operation.
+2. Riak .NET Client configuration.
+3. Build your client and connect.
 
-## Verify that Riak is Listening ##
+Verify Riak
+------------------------------------------------------------------------
 
-First you need to know Riak's protocol buffers port number.
+You need to know Riak's protocol buffers and HTTP port numbers.
 
 * If you installed Riak via a package (such as a Debian `.deb` package or Homebrew) or from source and built using `make rel`, then by default the port number on which Riak listens for protocol buffers connections is `8087`. For HTTP connections it will be `8098`.
 * If you installed Riak from source and built it using `make devrel` you can assume that there is a 3-node cluster ready and listening on ports `10017`, `10027` and `10037` (`10018`, `10028` and `10038` for HTTP connections).
@@ -21,11 +22,12 @@ If you can't get connected, the best bet is to make sure Riak is listening on th
 
 The Riak .NET Client makes use of both the HTTP and PBC interfaces, so it is important that both of these are configured correctly. Where possible, the Riak .NET Client uses the Protocol Buffers API instead of the HTTP API to improve application throughput and performance, but it will fall back to the HTTP API in cases where the required feature set is not available via the Protocol Buffers interface.
 
-When all else fails, [check the wiki][wiki_install].
+When all else fails, [check the official Riak documentation][docs_installation].
 
-## Configuring the Riak .NET Client to talk to Riak ##
+Configuration
+------------------------------------------------------------------------
 
-Now that you can (hopefully) talk to Riak, the next step is to set up the configuration that will let the Riak .NET Client talk to Riak. This can be done manually or automatically depending on your environment.
+Now that you can talk to Riak, the next step is to set the Riak .NET Client configuration. This can be done manually or automatically depending on your environment.
 
 ### Manual Installation and Configuration ###
 
@@ -33,40 +35,42 @@ In your configuration file, create a configuration section for Riak:
 
 ```xml
 <configSections>
-    <section name="riakConfig" type="RiakClient.Config.RiakClusterConfiguration, RiakClient"/>
+    <section name="riakConfig"
+             type="RiakClient.Config.RiakClusterConfiguration, RiakClient"/>
 </configSections>
 ```
 
-There are features built into [the Riak .NET Client][riak_dotnet_client] to make it very easy to import your Riak settings and create a `RiakClient` instance easily. More on that in a minute...
-
 You've told your application to expect a configuration section, now actually add the configuration section:
 
-```
+```xml
 <riakConfig nodePollTime="5000" defaultRetryWaitTime="200" defaultRetryCount="3">
     <nodes>
-        <node name="dev1" hostAddress="riak-test" pbcPort="10017" restPort="10018" poolSize="20" />
-        <node name="dev2" hostAddress="riak-test" pbcPort="10027" restPort="10028" poolSize="20" />
-        <node name="dev3" hostAddress="riak-test" pbcPort="10037" restPort="10038" poolSize="20" />
+        <node name="dev1" hostAddress="riak-test"
+              pbcPort="10017" restPort="10018" poolSize="20" />
+        <node name="dev2" hostAddress="riak-test"
+              pbcPort="10027" restPort="10028" poolSize="20" />
+        <node name="dev3" hostAddress="riak-test"
+              pbcPort="10037" restPort="10038" poolSize="20" />
     </nodes>
 </riakConfig>
 ```
 
-Here you're creating a 3 node cluster listening on the `riak-test` machine, which is really just a simple cluster like you would create if you walked through the [Riak Fast Track][wiki_ft]. You could just as easily configure a single node, five node, or 60 node cluster. The Riak .NET Client ships with a basic round robin load balancer.
+Here you're creating a 3 node cluster listening on the `riak-test` machine, which is really just a simple cluster like you would create if you walked through the [Riak Quick Start][docs_quickstart]. Note that the `riak-test` hostname must be resolvable by DNS or via your `hosts` file. You could just as easily configure a single node, five node, or 60 node cluster. The Riak .NET Client ships with a basic round robin load balancer.
 
 It's important to note that the configuration shown above does not include all possible  configuration options - the remaining options have sane defaults.
 
 | Attribute               | Default       |
 | ----------------------- | ------------- |
-| `nodePollTime`          | `5000` msec   |
-| `defaultRetryWaitTime`  | `200` msec    |
+| `nodePollTime`          | `5000ms`      |
+| `defaultRetryWaitTime`  | `200ms`       |
 | `defaultRetryCount`     | `3`           |
 | `pbcPort`               | `8087`        |
 | `restScheme`            | `http`        |
 | `restPort`              | `8098`        |
 | `poolSize`              | `30`          |
-| `networkReadTimeout`    | `4000` msec   |
-| `networkWriteTimeout`   | `4000` msec   |
-| `networkConnectTimeout` | `4000` msec   |
+| `networkReadTimeout`    | `4000ms`      |
+| `networkWriteTimeout`   | `4000ms`      |
+| `networkConnectTimeout` | `4000ms`      |
 
 This configuration information can easily be added to a `web.config` or `app.config` file. However, applications don't always have these configuration files so the Riak .NET Client supports the loading of configuration from any configuration file, so long as it takes the same form as the XML listed above.
 
@@ -74,7 +78,8 @@ This configuration information can easily be added to a `web.config` or `app.con
 
 As of v1.3.0, the Riak .NET Client supports _on-the-fly_ connections as well as pooling. To enable this feature, set the `poolSize` attribute of a given node to `0`.
 
-## Connecting to Riak ##
+Connecting to Riak
+------------------------------------------------------------------------
 
 At this point, you should have Riak configured to accept connections and the configuration should be set up and ready to go. The next step is to wire up the Riak .NET Client. We made this pretty easy to do using whatever mechanism you'd like. This example shows how you would connect to Riak using plain old .NET. 
 
@@ -90,9 +95,9 @@ var cluster = RiakCluster.FromConfig("riakConfig", @"path\to\riak.config");
 var client = cluster.CreateClient();
 ```
 
-The second parameter specifies the path to the file which takes the configuration. For those of you who are using tools like [FSI][], this overload avoids to need to create hacks or add configuration files elsewhere. All-round win!
+The second parameter specifies the path to the file which takes the configuration.
 
-After you've connected, you can issue a `Client.Ping()` to make sure you're able to communicate with Riak. `Client.Ping()` returns a [`RiakResult`][riakresult] object. If the `Ping()` is successful `RiakResult.IsSuccess` will be true. At this point, you should get a valid response from Riak. If not, take a look through your configuration, run through the [Riak fast track][wiki_ft], and hit up either the Riak developer mailing list or else the #riak IRC channel on freenode.
+After you've connected, you can issue a `Client.Ping()` to make sure you're able to communicate with Riak. `Client.Ping()` returns a [`RiakResult`][riakresult] object. If the `Ping()` is successful `RiakResult.IsSuccess` will be true. At this point, you should get a valid response from Riak. If not, take a look through your configuration, run through the [Riak Five-Minute Install][docs_quickstart], and hit up either the Riak developer mailing list or else the #riak IRC channel on freenode.
 
 ## Connecting to Riak via IoC ##
 
@@ -174,9 +179,8 @@ Next Step
 
 [riak_dotnet_client]: http://github.com/basho-labs/riak-dotnet-client "Riak .NET Client on GitHub"
 [riak_dotnet_client_samples]: http://github.com/DistributedNonsense/CorrugatedIron.Samples "Riak .NET Client sample applications on GitHub"
-[wiki_install]: http://docs.basho.com/riak/latest/tutorials/installation/ "Riak installation and setup"
-[wiki_ft]: http://docs.basho.com/riak/latest/tutorials/fast-track/ "Riak fast track"
+[docs_installation]: http://docs.basho.com/riak/latest/ops/building/installing/ "Riak installation and setup"
+[docs_quickstart]: http://docs.basho.com/riak/latest/quickstart/ "Riak quick start"
 [unityplex]: http://unity.codeplex.com/ "Unity IoC Container"
 [riakresult]: https://github.com/basho-labs/riak-dotnet-client/blob/develop/RiakClient/RiakResult.cs "RiakResult object"
-[FSI]: http://www.fsharphelp.com/Interactive.aspx "F# interactive"
 
