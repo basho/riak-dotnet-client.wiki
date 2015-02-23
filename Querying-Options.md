@@ -18,7 +18,7 @@ Not only can bucket properties change _n_, _r_, and _w_ semantics, but they can 
 
 A number of properties are available at the bucket level:
 
-* **`LastWriteWins`** - When set to true, riak will ignore vector clocks and cheerfully overwrite data. When `LastWriteWins` is false, siblings may be created if conflicts exist within Riak. `LastWriteWins` defaults to true.
+* **`LastWriteWins`** - When set to true, riak will ignore vector clocks and cheerfully overwrite data. When `LastWriteWins` is false, siblings may be created if conflicts exist within Riak. `LastWriteWins` defaults to `false` and should *only* be used for write-once, immutable data.
 * **`AllowMultiple`** - If this is true, it's possible for siblings to be created by concurrent updates. `AllowMultiple` defaults to false.
 * **`Search`** - Setting this to true will enable Riak Search for a single bucket, but it won't index the contents of the bucket. Refer to [Riak Search - Indexing][basho_rsi] for details. Riak Search is disabled by default.
 * **`NotFoundOk`** - When set to true, an object not being found on a Riak node will count towards the _r_ count. `NotFoundOk` defaults to true.
@@ -28,7 +28,7 @@ A number of properties are available at the bucket level:
 
 ### Reading Bucket Properties
 
-Unfortunately, only some properties can be loaded through the Protocol Buffers interface. The Riak .NET Client was built with speed in mind, but will default to an HTTP interface when necessary. Retrieving all bucket properties requires an HTTP request, so make sure you set the `extended` flag to `true` when you attempt to read bucket properties. If you don't the client will return `null` in place of the current value.
+Only some properties can be loaded through the Protocol Buffers interface. The Riak .NET Client was built with speed in mind, but will default to an HTTP interface when necessary. Retrieving all bucket properties requires an HTTP request, so make sure you set the `extended` flag to `true` when you attempt to read bucket properties. If you don't the client will return `null` in place of the current value.
 
 ```csharp
 var result = Client.GetBucketProperties(bucket, true);
@@ -58,7 +58,9 @@ properties.SetNVal(5)
 var setResult = Client.SetBucketProperties(theBucket, properties);
 
 if (!setResult.IsSuccess)
+{
 	throw new Exception("Ummm... couldn't set the properties.");
+}
 ```
 
 You'd assume that _r_ and _w_ need to be set to a numeric value. That's only partially true. _r_ and _w_ can also be set to a string so long as that string is either `"all"`, `"quorum"`, or `"one"`. The default is `"quorum"`.

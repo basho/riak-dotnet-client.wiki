@@ -2,7 +2,7 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-There are three basic operations you can perform on data with Riak: get, put, and delete. 
+There are three basic operations you can perform on data with Riak: Get, Put, and Delete. 
 
 ## Referencing Data in Riak ##
 
@@ -15,7 +15,7 @@ stocks\MSFT:2011-07-29T180300Z
 http_log\169.132.4.9~2011-07-26T053212Z~http://corrugatediron.org/images/logo.png
 ```
 
-### A Diversion About n, r, and w ###
+### A Diversion About `n`, `r`, and `w` ###
 
 A Riak cluster has some arbitrary number of physical nodes. In order to protect your data, Riak stores your data on more than one node. The number of nodes that store your data is referred to as the *n* value. *N* may be anything between 1 and the number of nodes in your cluster. There is also an *r* value and *w* value. *R* is the number of nodes that have to respond to a read request before data is returned to the client. *W* is the number of nodes that have to acknowledge a command to write a record before that record is considered to have been written.
 
@@ -30,7 +30,7 @@ return result.Value.GetObject<Person> ();
 
 That's it, really. `Get()` returns an instance of `RiakResult<RiakObject>`. `RiakResult<RiakObject>` has a few properties and methods, but the important ones here are `IsSuccess`, `ErrorMessage`, `ResultCode`, and `Value`.
 
-### RiakResult.IsSuccess ###
+### `RiakResult.IsSuccess` ###
 
 As long as your attempt to talk to Riak is successful, `IsSuccess` will be true. Any attempt to talk to Riak that doesn't fail through an inability to talk to talk to the server somehow (network connection error, bad request, etc) is considered a success. Not finding a record is considered to be a success. 
 
@@ -98,7 +98,7 @@ public void WritingData() {
 
 If you've ever worked with a relational database you've probably written code to detect if an object is new or not and save it in one of several different ways. Saving data to Riak is a matter of pushing data at Riak. If there's already a key in a bucket, the key is overwritten. If bucket type/bucket/key combo doesn't exist, a new record is inserted. Riak takes care of that mess for you.
 
-### What About W? ###
+### What About `W`? ###
 
 Way back at the beginning, I mentioned *n*, *r*, and *w* values. Changes to *w* only make sense during writes. The `Put` method accepts an optional parameter: `RiakPutOptions`. `RiakPutOptions` lets you change three things about how a write behaves: *w*, *dw*, and the return body.
 

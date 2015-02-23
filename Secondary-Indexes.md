@@ -2,20 +2,7 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-
-Riak has built-in support for [Secondary Indexes][2i] (2i) which gives the ability to find values based on non-key values. Here's a snippet from the 2i documentation on Basho's website:
-
-> Secondary Indexing (2i) in Riak gives developers the ability,
-> at write time, to tag an object stored in Riak with one or more
-> queryable values.
-> 
-> Since the KV data is completely opaque to 2i, the user must tell
-> 2i exactly what attribute to index on and what its index value
-> should be, via key/value metadata. This is different from Search,
-> which parses the data and builds indexes based on a schema. Riak
-> 2i currently requires the LevelDB backend.
-
-As you can see there is a requirement that your Riak cluster be configured to use the [LevelDB backend][eleveldb] if you require use of 2i. For detail on how to set this up please refer to Basho's [2i Configuration wiki page][2iConfig].
+Riak has built-in support for [Secondary Indexes][2i] (2i) which gives the ability to find values based on non-key values. There is a requirement that your Riak cluster (or buckets / bucket types) be configured to use the [LevelDB backend][eleveldb] if you require use of 2i. For detail on how to set this up please refer to Basho's [2i Configuration wiki page][2iConfig].
 
 2i in the Riak .NET Client
 ------------------------------------------------------------------------

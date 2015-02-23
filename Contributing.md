@@ -2,8 +2,8 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-* **Code** - Clone the [code repository][coderepo], make some changes and submit a pull request.
-* **Code Samples** - Clone the [code samples repository][codesamplesrepo], make some changes and submit a pull request.
+* **Code** - Clone the [repository][coderepo], make some changes and submit a pull request.
+* **Code Samples** - Clone the [samples repository][codesamplesrepo], make some changes and submit a pull request.
 * **Issues and Feature requests** - Head over to the [issues][] page and let us know the details.
 * **Documentation** - Submit an [issue][issues] letting us know your proposed wiki changes.
 

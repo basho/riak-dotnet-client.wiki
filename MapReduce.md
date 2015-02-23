@@ -66,7 +66,7 @@ Riak supports several types of [phases][MRPhases] to be run during a Map/Reduce 
 
 The phase methods correspond to the languages that Riak supports for Map/Reduce operations: `MapJs()` and `MapErlang()`.
 
-#### MapJs() ####
+#### `MapJs()` ####
 
 The `MapJs` method creates a **Map** phase using Javascript to describe the mapping. The action parameter for this function call is of type [`RiakFluentActionPhaseJavascript`][RiakFluentActionPhaseJavascript.cs] and can also be configured in a fluent style. This class contains the following methods:
 
@@ -92,7 +92,7 @@ var query2 = new RiakMapReduceQuery()
     .MapJs(m => m.BucketKey("mapred_scripts", "do_magic").Argument("foo"));
 ```
 
-#### MapErlang() ####
+#### `MapErlang()` ####
 
 `MapErlang()` is a **Map** phase using _Erlang_ instead of Javascript as the source language. The big difference with `MapErlang()` is that you can't write Erlang source code and pass that in as a parameter like you can with `MapJs()`. To put it another way: there are no ad hoc Erlang functions in Riak Map/Reduce.
 
@@ -110,7 +110,7 @@ var query = new RiakMapReduceQuery()
     .MapErlang(m => m.ModFun("my_module", "the_function").Keep(true));
 ```
 
-#### ReduceJs() and ReduceErlang() ####
+#### `ReduceJs()` / `ReduceErlang()` ####
 
 Both `ReduceJs()` and `ReduceErlang()` have interfaces that match their **Map** counterparts. The functions they expose are also the same.
 
@@ -123,7 +123,7 @@ var query = new RiakMapReduceQuery()
     .ReduceJs(m => m.Name(@"Riak.reduceSum").Keep(true));
 ```
 
-#### Link() ####
+#### `Link()` ####
 
 `Link()` gives callers the ability to access linked items via Riak's [link][RiakLinks] capability. `Link()` expects an action which takes a [`RiakFluentLinkPhase`][RiakFluentLinkPhase.cs]. Without digging too deep, links point to a record in another bucket and can be identified by a separate tag. This class has the following methods:
 
@@ -155,9 +155,9 @@ var query3 = new RiakMapReduceQuery()
     .ReduceErlang(r => r.ModFun("riak_kv_mapreduce", "reduce_set_union").Keep(true));
 ```
 
-The result set of the last query <del>would</del>may include PHP.
+The result set of the last query may include PHP.
 
-#### Filter() ####
+#### `Filter()` ####
 
 Riak provides the ability to rapidly filter keys by using a set of search predicates using [key filters][RiakKeyFilters]. 
 
@@ -253,3 +253,4 @@ if (result.IsSuccess)
 [RiakLinks]: http://docs.basho.com/riak/latest/theory/concepts/Links "Links in Riak"
 [RiakMapReduceQuery.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
 [fluent]: http://en.wikipedia.org/wiki/Fluent_interface "Fluent Interface"
+

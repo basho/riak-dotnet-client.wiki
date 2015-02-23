@@ -8,10 +8,10 @@ Current Version
 The Riak .NET Client is still in very active development. The authors are constantly updating the library in an effort to keep up to speed with the changes made in Riak as well as keeping our users happy. If you're keen to get your hands on it you have the following options:
 
 * Grab the source directly from our GitHub repository. ([development][] | [stable][])
-* Install the Riak .NET Client [NuGet package][nuget] directly into your project via Nuget.
+* Install the Riak .NET Client [NuGet package][nuget] directly into your project via NuGet.
 * Download a release from GitHub. ([releases][])
 
-If you're a user of Visual Studio the easiest option is to install the Nuget package. This can be done via the Nuget Package Management GUI, or from the Package Manager Console:
+If you're a user of Visual Studio the easiest option is to install the NuGet package. This can be done via the NuGet Package Management GUI, or from the Package Manager Console:
 
 ```powershell
 PM> Install-Package RiakClient
@@ -20,9 +20,7 @@ PM> Install-Package RiakClient
 Sample Applications
 -------------------
 
-If you're anything like us, you'll appreciate a few sample applications to base your code off even if the [documentation][wiki] is really good. For that reason we've provided a few sample applications to get you started.
-
-The sample applications can be found in our [samples repository][samples]. The samples include:
+Here are a few sample applications to get you started which can be found in the [samples repository][samples]:
 
 * A [Session State Provider][session_state] provider which uses the Riak .NET Client to store ASP.NET session state in Riak.
 * A .NET client for [Sean Cribbs][]' chat application, [YakRiak][].

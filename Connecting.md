@@ -2,7 +2,7 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-Getting connected to Riak is pretty straightforward. There are three steps to get started and, luckily, you may not need to do all of them.
+There are three steps to get started and you may not need to do all of them:
 
 1. Verify Riak installation and operation.
 2. Riak .NET Client configuration.
@@ -55,7 +55,7 @@ You've told your application to expect a configuration section, now actually add
 </riakConfig>
 ```
 
-Here you're creating a 3 node cluster listening on the `riak-test` machine, which is the cluster you would have created if you walked through the [Riak Quick Start][docs_quickstart]. Note that the `riak-test` hostname must be resolvable by DNS or via your `hosts` file. You could configure a single node, five node, or 60 node cluster. The Riak .NET Client ships with a basic round robin load balancer.
+Here you're creating a 3 node cluster listening on the `riak-test` machine, which is the cluster you would have created if you walked through the [Riak Five-Minute Install][docs_five_minute_install]. Note that the `riak-test` hostname must be resolvable by DNS or via your `hosts` file. You could configure a single node, five node, or 60 node cluster. The Riak .NET Client ships with a basic round robin load balancer.
 
 It's important to note that the configuration shown above does not include all possible  configuration options - the remaining options have sane defaults.
 
@@ -97,11 +97,11 @@ var client = cluster.CreateClient();
 
 The second parameter specifies the path to the file which takes the configuration.
 
-After you've connected, you can issue a `Client.Ping()` to make sure you're able to communicate with Riak. `Client.Ping()` returns a [`RiakResult`][riakresult] object. If the `Ping()` is successful `RiakResult.IsSuccess` will be true. At this point, you should get a valid response from Riak. If not, take a look through your configuration, run through the [Riak Five-Minute Install][docs_quickstart], and hit up either the Riak developer mailing list or else the #riak IRC channel on freenode.
+After you've connected, you can issue a `Client.Ping()` to make sure you're able to communicate with Riak. `Client.Ping()` returns a [`RiakResult`][riakresult] object. If the `Ping()` is successful `RiakResult.IsSuccess` will be true. At this point, you should get a valid response from Riak. If not, take a look through your configuration, run through the [Riak Five-Minute Install][docs_five_minute_install], and hit up either the Riak developer mailing list or else the #riak IRC channel on freenode.
 
 ## Connecting to Riak via IoC ##
 
-If you don't want to do things the old fashioned way, you can always use an IoC library to get connected to Riak through RiakClient. The [Riak .NET Client sample projects][riak_dotnet_client_samples] demonstrate how to use a variety of IoC containers to wire up RiakClient. Just to take care of your curiosity, here's what this might look like using [Unity][unityplex]:
+If you don't want to do things the old fashioned way, you can always use an IoC library to get connected to Riak through RiakClient. The [Riak .NET Client sample projects][riak_dotnet_client_samples] demonstrate how to use a variety of IoC containers to wire up RiakClient. Here's what this might look like using [Unity][unityplex]:
 
 ```csharp
 using RiakClient;
@@ -180,7 +180,7 @@ Next Step
 [riak_dotnet_client]: http://github.com/basho-labs/riak-dotnet-client/ "Riak .NET Client on GitHub"
 [riak_dotnet_client_samples]: http://github.com/DistributedNonsense/CorrugatedIron.Samples/ "Riak .NET Client sample applications on GitHub"
 [docs_installation]: http://docs.basho.com/riak/latest/ops/building/installing/ "Riak installation and setup"
-[docs_quickstart]: http://docs.basho.com/riak/latest/quickstart/ "Riak quick start"
+[docs_five_minute_install]: http://docs.basho.com/riak/latest/quickstart/ "Riak quick start"
 [unityplex]: http://unity.codeplex.com/ "Unity IoC Container"
-[riakresult]: https://github.com/basho-labs/riak-dotnet-client/blob/develop/RiakClient/RiakResult.cs "RiakResult object"
+[riakresult]: https://github.com/basho-labs/riak-dotnet-client/blob/develop/src/RiakClient/RiakResult.cs "RiakResult object"
 
