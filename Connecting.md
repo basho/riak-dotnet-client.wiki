@@ -55,7 +55,7 @@ You've told your application to expect a configuration section, now actually add
 </riakConfig>
 ```
 
-Here you're creating a 3 node cluster listening on the `riak-test` machine, which is really just a simple cluster like you would create if you walked through the [Riak Quick Start][docs_quickstart]. Note that the `riak-test` hostname must be resolvable by DNS or via your `hosts` file. You could just as easily configure a single node, five node, or 60 node cluster. The Riak .NET Client ships with a basic round robin load balancer.
+Here you're creating a 3 node cluster listening on the `riak-test` machine, which is the cluster you would have created if you walked through the [Riak Quick Start][docs_quickstart]. Note that the `riak-test` hostname must be resolvable by DNS or via your `hosts` file. You could configure a single node, five node, or 60 node cluster. The Riak .NET Client ships with a basic round robin load balancer.
 
 It's important to note that the configuration shown above does not include all possible  configuration options - the remaining options have sane defaults.
 
@@ -72,7 +72,7 @@ It's important to note that the configuration shown above does not include all p
 | `networkWriteTimeout`   | `4000ms`      |
 | `networkConnectTimeout` | `4000ms`      |
 
-This configuration information can easily be added to a `web.config` or `app.config` file. However, applications don't always have these configuration files so the Riak .NET Client supports the loading of configuration from any configuration file, so long as it takes the same form as the XML listed above.
+This configuration information can be added to a `web.config` or `app.config` file. However, applications don't always have these configuration files so the Riak .NET Client supports the loading of configuration from any configuration file, so long as it takes the same form as the XML listed above.
 
 ### On-the-fly Connections ###
 
@@ -81,7 +81,7 @@ As of v1.3.0, the Riak .NET Client supports _on-the-fly_ connections as well as 
 Connecting to Riak
 ------------------------------------------------------------------------
 
-At this point, you should have Riak configured to accept connections and the configuration should be set up and ready to go. The next step is to wire up the Riak .NET Client. We made this pretty easy to do using whatever mechanism you'd like. This example shows how you would connect to Riak using plain old .NET. 
+At this point, you should have Riak configured to accept connections and the configuration should be set up and ready to go. The next step is to wire up the Riak .NET Client. This example shows how you would connect to Riak using plain old .NET. 
 
 ```csharp
 var cluster = RiakCluster.FromConfig("riakConfig");
@@ -158,13 +158,13 @@ namespace Sample.Unity
 }
 ```
 
-Bootstrapping only needs to happen once in each application and can be called easily like so:
+Bootstrapping only needs to happen once in each application and can be called like so:
 
 ```csharp
 var container = UnityBootstrapper.Bootstrap();
 ```
 
-After which, creating a client is as easy as:
+Then, create a client:
 
 ```csharp
 var client = container.Resolve<IRiakClient>();

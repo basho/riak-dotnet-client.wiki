@@ -17,7 +17,7 @@ The current release of the Riak .NET Client has the following features:
         * Timeout parameters.
 * Server ping.
 * Get server information/version.
-* Simple Get/Put/Delete operations.
+* Get/Put/Delete operations.
 * Bulk Get/Put/Delete operations.
 * List buckets.
 * List keys.

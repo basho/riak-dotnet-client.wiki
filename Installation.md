@@ -2,7 +2,7 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-This article will show you how you can easily include the Riak .NET Client in your project in preparation for communicating with your Riak cluster.
+This article will show you how you can include the Riak .NET Client in your project in preparation for communicating with your Riak cluster.
 
 Dependencies
 ------------
@@ -17,7 +17,7 @@ These libraries will be included, in one way or another, with the Riak .NET Clie
 NuGet
 -----
 
-The easiest way to install libraries in your project is to use [NuGet][nuget]. The Riak .NET Client has a [NuGet package][nuget_pkg] package available which can be installed directly into your project by simply opening up the Package Manager Console and typing:
+The easiest way to install libraries in your project is to use [NuGet][nuget]. The Riak .NET Client has a [NuGet package][nuget_pkg] package available which can be installed directly into your project by opening up the Package Manager Console and typing:
 
 ```powershell
 PM> Install-Package RiakClient

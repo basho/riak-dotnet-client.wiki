@@ -27,7 +27,7 @@ Note: While during the construction of the query the name of the field is requir
 var search = new RiakFluentSearch("my_bucket", "field_to_perform_search_on");
 ```
 
-This object instance will give you access to all the fluent features of the API. From here the simplest search is to specify a single value.
+This object instance will give you access to all the fluent features of the API. From here the simplest search is to specify a single value:
 
 ```csharp
 var search = new RiakFluentSearch("people", "name").Search("Bob").Build();

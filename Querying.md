@@ -112,7 +112,7 @@ The last possible option is `ReturnBody`. When `ReturnBody` is true, you're tell
 
 Although `ContentType` can be set to any arbitrary value, it's considered polite to set the `ContentType` to something that other applications will understand. Typical values come from the [IANA MIME Media Types][mime_list] list.
 
-The Riak .NET Client will automatically handle converting objects to the appropriate `ContentType` if you supply a content type for JSON, Protocol Buffers, XML, or plain text. We make use of several libraries to make this possible, but that doesn't mean you're limited to our choices. You can easily specify a custom serialization method - so long as it converts your custom object to a byte array.
+The Riak .NET Client will automatically handle converting objects to the appropriate `ContentType` if you supply a content type for JSON, Protocol Buffers, XML, or plain text. We make use of several libraries to make this possible, but that doesn't mean you're limited to our choices. You can specify a custom serialization method - so long as it converts your custom object to a byte array.
 
 Assuming a custom conversion delegate:
 
