@@ -19,5 +19,5 @@
     - [[Search]]
     - [[Secondary Indexes]]
     - [[Map/Reduce|MapReduce]]
-- [API Reference](http://basho-labs.github.io/riak-dotnet-client-api/index.html)
+ - [API Reference](http://basho-labs.github.io/riak-dotnet-client-api/index.html)
 
