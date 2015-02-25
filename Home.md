@@ -13,6 +13,7 @@ What are you interested in?
 
 * [[Installation and Getting Started|Installation]]
 * [[Current Version and Downloads|Downloads]]
+* [API Reference](http://basho-labs.github.io/riak-dotnet-client-api/index.html)
 * [[Contributing to the Riak .NET Client|Contributing]]
 * [[Getting Help|Help]]
 
