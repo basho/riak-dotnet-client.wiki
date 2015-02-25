@@ -2,11 +2,10 @@
 
 **General**
 
-- [[Welcome to the Riak .NET Client|Home]]
-- [[Features]]
 - [[Downloads]]
 - [[Contributing]]
 - [[Help]]
+- [[Features]]
 - [Release Notes](https://github.com/basho-labs/riak-dotnet-client/blob/master/RELNOTES.md)
 
 **Usage**
