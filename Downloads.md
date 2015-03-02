@@ -43,6 +43,6 @@ Here are a few sample applications to get you started which can be found in the 
 [wiki]: https://github.com/basho-labs/riak-dotnet-client/wiki/
 [nuget]: https://www.nuget.org/packages/RiakClient/ "NuGet Package"
 [releases]: https://github.com/basho-labs/riak-dotnet-client/releases/ "Releases on GitHub"
-[samples]: https://github.com/DistributedNonsense/CorrugatedIron.Samples/ "Samples"
+[samples]: https://github.com/basho-labs/riak-dotnet-client-samples/ "Samples"
 [session_state]: http://msdn.microsoft.com/en-us/library/aa478952.aspx "Session State Providers"
 

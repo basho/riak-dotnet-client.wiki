@@ -10,7 +10,7 @@
 If all else fails, drop an email to the [Riak mailing list][riak_list] and someone should respond.
 
 [coderepo]: https://github.com/basho-labs/riak-dotnet-client/ "Source repo"
-[codesamplesrepo]: https://github.com/DistributedNonsense/CorrugatedIron.Samples/ "Samples repo"
+[codesamplesrepo]: https://github.com/basho-labs/riak-dotnet-client-samples/ "Samples repo"
 [issues]: https://github.com/basho-labs/riak-dotnet-client/issues/ "Issues page"
 [riak_list]: http://lists.basho.com/mailman/listinfo/riak-users_lists.basho.com "Riak mailing list"
 
