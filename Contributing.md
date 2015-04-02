@@ -2,15 +2,8 @@
     vim: tw=0:sw=4:ts=4:expandtab
 -->
 
-* **Code** - Clone the [repository][coderepo], make some changes and submit a pull request.
-* **Code Samples** - Clone the [samples repository][codesamplesrepo], make some changes and submit a pull request.
-* **Issues and Feature requests** - Head over to the [issues][] page and let us know the details.
-* **Documentation** - Submit an [issue][issues] letting us know your proposed wiki changes.
+We have a nicely organized [CONTRIBUTING.md](https://github.com/basho/riak-dotnet-client/blob/develop/CONTRIBUTING.md) that will walk you through how you can help.
 
-If all else fails, drop an email to the [Riak mailing list][riak_list] and someone should respond.
+Contributions also get Bashoman hugs. Ping [Matt](<mbrender@basho.com>) if you'd like one!
 
-[coderepo]: https://github.com/basho-labs/riak-dotnet-client/ "Source repo"
-[codesamplesrepo]: https://github.com/basho-labs/riak-dotnet-client-samples/ "Samples repo"
-[issues]: https://github.com/basho-labs/riak-dotnet-client/issues/ "Issues page"
-[riak_list]: http://lists.basho.com/mailman/listinfo/riak-users_lists.basho.com "Riak mailing list"
-
+![Hugs not bugs.](http://basho.com/design-assets/Bashomen/png/hugs.png)
