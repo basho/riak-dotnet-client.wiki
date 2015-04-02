@@ -14,6 +14,9 @@ The Riak .NET Client uses two other librarires behind the scenes:
 
 These libraries will be included, in one way or another, with the Riak .NET Client distribution.
 
+*Note:* Please use the `--recursive` git option or run `git submodule update --init` after cloning as a couple submodules are used.
+
+
 NuGet
 -----
 
@@ -45,6 +48,27 @@ git clone git://github.com/basho-labs/riak-dotnet-client.git
 
 This will pull down the source and update your working folder to the latest development code.
 
+### Build from Source
+
+#### GUI
+
+*Note*: `git` must be in your `PATH` when doing a `Release`-configuration build.
+
+Open `RiakClient.sln` and build. This will generate the required `src/CommonAssemblyInfo.cs` file.
+
+#### Command Line
+
+*Note*: `git` must be in your `PATH` when doing a `Release`-configuration build.
+
+* Windows
+ * Execute `make.cmd` either via double-click in the file explorer, or
+   by opening a shell in your cloned repository and running `.\make.cmd`.
+   This will use `powershell.exe` to run `make.ps1` and create a Debug
+   build. Running `make.ps1` has much more flexibility. Use the `Get-Help
+   .\make.ps1 -Full` command in Powershell for more information.
+* Mono
+ * Execute `make` (GNU Make required)
+
 Next Step
 ---------
 
@@ -56,4 +80,3 @@ Next Step
 [nuget_pkg]: https://www.nuget.org/packages/RiakClient/ "Riak .NET Client package on NuGet"
 [git]: http://git-scm.org/ "Git"
 [protobuf_net]: http://code.google.com/p/protobuf-net/ "protobuf-net"
-
