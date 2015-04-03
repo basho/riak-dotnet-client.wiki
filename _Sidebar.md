@@ -12,6 +12,7 @@
 
  - [[Installing the Riak .NET Client|Installation]]
  - [[Connecting to Riak|Connecting]]
+ - [Taste of Riak](http://docs.basho.com/riak/latest/dev/taste-of-riak/csharp/)
  - **Querying:**
     - [[Querying Riak|Querying]]
     - [[Querying Options]]
