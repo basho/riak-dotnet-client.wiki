@@ -177,10 +177,10 @@ Next Step
 
 [[Querying Riak|Querying]]
 
-[riak_dotnet_client]: http://github.com/basho-labs/riak-dotnet-client/ "Riak .NET Client on GitHub"
-[riak_dotnet_client_samples]: http://github.com/basho-labs/riak-dotnet-client-samples/ "Riak .NET Client samples on GitHub"
+[riak_dotnet_client]: http://github.com/basho/riak-dotnet-client/ "Riak .NET Client on GitHub"
+[riak_dotnet_client_samples]: http://github.com/basho/riak-dotnet-client-samples/ "Riak .NET Client samples on GitHub"
 [docs_installation]: http://docs.basho.com/riak/latest/ops/building/installing/ "Riak installation and setup"
 [docs_five_minute_install]: http://docs.basho.com/riak/latest/quickstart/ "Riak quick start"
 [unityplex]: http://unity.codeplex.com/ "Unity IoC Container"
-[riakresult]: https://github.com/basho-labs/riak-dotnet-client/blob/develop/src/RiakClient/RiakResult.cs "RiakResult object"
+[riakresult]: https://github.com/basho/riak-dotnet-client/blob/develop/src/RiakClient/RiakResult.cs "RiakResult object"
 

@@ -43,7 +43,7 @@ Source Code
 If you're doing this, you're a developer who probably doesn't need much hand-holding, so we'll keep this bit brief. Get yourself a [git][] client and type:
 
 ```
-git clone git://github.com/basho-labs/riak-dotnet-client.git
+git clone git://github.com/basho/riak-dotnet-client.git
 ```
 
 This will pull down the source and update your working folder to the latest development code.
@@ -76,7 +76,7 @@ Next Step
 
 [json_net]: https://json.codeplex.com "Json.NET"
 [nuget]: http://nuget.org/ "NuGet"
-[download_release]: https://github.com/basho-labs/riak-dotnet-client/releases/ "Riak .NET Client releases on GitHub"
+[download_release]: https://github.com/basho/riak-dotnet-client/releases/ "Riak .NET Client releases on GitHub"
 [nuget_pkg]: https://www.nuget.org/packages/RiakClient/ "Riak .NET Client package on NuGet"
 [git]: http://git-scm.org/ "Git"
 [protobuf_net]: http://code.google.com/p/protobuf-net/ "protobuf-net"

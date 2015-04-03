@@ -6,7 +6,7 @@
 - [[Contributing]]
 - [[Help]]
 - [[Features]]
-- [Release Notes](https://github.com/basho-labs/riak-dotnet-client/blob/master/RELNOTES.md)
+- [Release Notes](https://github.com/basho/riak-dotnet-client/blob/master/RELNOTES.md)
 
 **Usage**
 
@@ -19,5 +19,5 @@
     - [[Search]]
     - [[Secondary Indexes]]
     - [[Map/Reduce|MapReduce]]
- - [API Reference](http://basho-labs.github.io/riak-dotnet-client-api/index.html)
+ - [API Reference](http://basho.github.io/riak-dotnet-client-api/index.html)
 

@@ -153,10 +153,10 @@ me.RemoveIntIndex("age");
 Client.Put(me);
 ```
 
-[RiakClient]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/RiakClient.cs
+[RiakClient]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/RiakClient.cs
 [eleveldb]: https://github.com/basho/eleveldb
 [PBC]: http://docs.basho.com/riak/latest/dev/references/protocol-buffers/
 [2i]: http://docs.basho.com/riak/latest/dev/using/2i/
 [2iConfig]: http://docs.basho.com/riak/latest/ops/advanced/configs/secondary-index/
-[RiakObject]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/RiakObject.cs
+[RiakObject]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/Models/RiakObject.cs
 

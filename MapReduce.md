@@ -239,18 +239,18 @@ if (result.IsSuccess)
 }
 ```
 
-[GetInTouch]: https://github.com/basho-labs/riak-dotnet-client/issues "Riak .NET Client issues"
+[GetInTouch]: https://github.com/basho/riak-dotnet-client/issues "Riak .NET Client issues"
 [MRInputs]: http://docs.basho.com/riak/latest/dev/advanced/mapreduce "Advanced Riak Map/Reduce"
 [MRPhases]: http://docs.basho.com/riak/latest/dev/advanced/mapreduce "Advanced Riak Map/Reduce"
 [mapreduce_documentation]: http://docs.basho.com/riak/latest/dev/using/mapreduce/ "Riak Map/Reduce Documentation"
 [MR]: http://en.wikipedia.org/wiki/MapReduce "Map/Reduce definition"
-[RiakBucketKeyInput.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Inputs/RiakBucketKeyInput.cs "RiakBucketKeyInput class"
-[RiakFluentActionPhaseErlang.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
-[RiakFluentActionPhaseJavascript.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
-[RiakFluentLinkPhase.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentLinkPhase.cs "RiakFluentLinkPhase class"
+[RiakBucketKeyInput.cs]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Inputs/RiakBucketKeyInput.cs "RiakBucketKeyInput class"
+[RiakFluentActionPhaseErlang.cs]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseErlang.cs "RiakFluentActionPhaseErlang class"
+[RiakFluentActionPhaseJavascript.cs]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentActionPhaseJavascript.cs "RiakFluentActionPhaseJavascript class"
+[RiakFluentLinkPhase.cs]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/Fluent/RiakFluentLinkPhase.cs "RiakFluentLinkPhase class"
 [RiakKeyFilters]: http://docs.basho.com/riak/latest/dev/using/keyfilters "Key Filters in Riak"
-[RiakLink]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/RiakLink.cs "RiakLink class"
+[RiakLink]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/Models/RiakLink.cs "RiakLink class"
 [RiakLinks]: http://docs.basho.com/riak/latest/theory/concepts/Links "Links in Riak"
-[RiakMapReduceQuery.cs]: https://github.com/basho-labs/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
+[RiakMapReduceQuery.cs]: https://github.com/basho/riak-dotnet-client/blob/master/src/RiakClient/Models/MapReduce/RiakMapReduceQuery.cs "RiakMapReduceQuery class"
 [fluent]: http://en.wikipedia.org/wiki/Fluent_interface "Fluent Interface"
 
