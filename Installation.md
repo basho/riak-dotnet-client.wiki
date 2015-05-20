@@ -30,7 +30,7 @@ You can also use the NuGet GUI to search for and install the package.
 
 You will notice that using this method of installation results in both `protobuf-net` and Json.NET being installed via NuGet as well, and each of the libraries has been added as a reference to your project. This method also makes modifications to either the `web.config` or `app.config` for you so that the bulk of the configuration work is already done.
 
-If you don't have either an `app.config` or a `web.config` in your project then you can create a custom configuration file and use this file instead. All you need to do is make sure that CorrugatedIron knows which file to use when you're loading the configuration. There is an API overload available for when you need to do this.
+If you don't have either an `app.config` or a `web.config` in your project then you can create a custom configuration file and use this file instead. All you need to do is make sure that the Riak .NET Client knows which file to use when you're loading the configuration. There is an API overload available for when you need to do this.
 
 GitHub
 ------
