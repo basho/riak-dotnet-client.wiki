@@ -43,7 +43,7 @@ Source Code
 If you're doing this, you're a developer who probably doesn't need much hand-holding, so we'll keep this bit brief. Get yourself a [git][] client and type:
 
 ```
-git clone git://github.com/basho/riak-dotnet-client.git
+git clone --recursive git://github.com/basho/riak-dotnet-client.git
 ```
 
 This will pull down the source and update your working folder to the latest development code.
